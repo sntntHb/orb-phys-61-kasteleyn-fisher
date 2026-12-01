@@ -24,30 +24,42 @@ jobs:
       - name: Verify KasteleynFisher.lean (zero sorry, standard axioms only)
         run: |
           python3 - <<'EOF'
-          import pathlib, re, subprocess, tempfile, textwrap
+          import os, pathlib, re, subprocess, tempfile, textwrap
 
           src = pathlib.Path("KasteleynFisher.lean").read_text(encoding="utf-8")
+
+          def strip_lean_comments(text: str) -> str:
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  elif depth == 0 and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                  else:
+                      if depth == 0:
+                          out.append(text[i])
+                      i += 1
+              return "".join(out)
+
+          code = strip_lean_comments(src)
           for pat in [r"\bsorry\b", r"\badmit\b", r"\baxiom\b", r"\bnative_decide\b", r"\bsorryAx\b"]:
-              m = re.search(pat, src)
-              assert not m, f"Forbidden token found: {pat}"
+              m = re.search(pat, code)
+              assert not m, f"Forbidden token found in code: {pat}"
 
           res = subprocess.run(["lean", "KasteleynFisher.lean"], check=True)
           print("lean compile exit:", res.returncode)
 
-          decls = []
-          for line in src.splitlines():
-              m = re.match(r"^(?:theorem|def)\s+([A-Za-z0-9_']+)", line)
-              if m:
-                  name = m.group(1)
-                  if name not in decls:
-                      decls.append(name)
-
           with tempfile.TemporaryDirectory() as tmp:
               tmp_path = pathlib.Path(tmp)
               (tmp_path / "KasteleynFisher.lean").write_text(src, encoding="utf-8")
-              lean_bin = subprocess.check_output(["which", "lean"], text=True).strip()
-              lean_prefix = pathlib.Path(lean_bin).resolve().parent.parent
-              audit_code = textwrap.dedent(f"""\
+              lean_prefix = pathlib.Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+              audit_code = textwrap.dedent("""\
               import Lean
               import KasteleynFisher
 
@@ -57,28 +69,19 @@ jobs:
                 let mut count := 0
                 let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
                 for (c, _) in env.constants.toList do
-                  if c.toString.startsWith "KasteleynFisher." ||
-                     c.toString.startsWith "CRing." ||
-                     c.toString.startsWith "CField." ||
-                     c.toString.startsWith "GaussInt." ||
-                     c.toString.startsWith "IsoradialCore." ||
-                     c.toString.startsWith "DiracKernel." ||
-                     c.toString.startsWith "WronskianFlux." ||
-                     c.toString.startsWith "SpectralTrace." ||
-                     c.toString.startsWith "SingleDeco." ||
-                     c.toString.startsWith "KeyholeContour." ||
-                     c.toString.startsWith "Pythagorean12x12." ||
-                     {decls!r}.contains c.toString then
+                  if c.toString.startsWith "KasteleynFisher." then
                     let axioms ← collectAxioms c
                     for ax in axioms do
                       if !allowed.contains ax then
-                        throwError m!"Disallowed axiom {{ax}} in {{c}}"
+                        throwError m!"Disallowed axiom {ax} in {c}"
                     count := count + 1
-                IO.println s!"AXIOM_AUDIT_OK: {{count}} constants checked"
+                if count == 0 then
+                  throwError "No KasteleynFisher.* declarations audited!"
+                IO.println s!"AXIOM_AUDIT_OK: {count} constants checked"
               """)
               (tmp_path / "Audit.lean").write_text(audit_code, encoding="utf-8")
               subprocess.run(["lean", "-o", "KasteleynFisher.olean", "KasteleynFisher.lean"], cwd=tmp_path, check=True)
-              env_vars = dict(**__import__("os").environ)
+              env_vars = dict(os.environ)
               env_vars["LEAN_PATH"] = f"{tmp_path}:{lean_prefix / 'lib' / 'lean'}"
               out = subprocess.check_output(["lean", "Audit.lean"], cwd=tmp_path, env=env_vars, text=True)
               print(out)

@@ -2,7 +2,8 @@
 
 [![Verify Lean 4 & Python Suite](https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher/actions/workflows/verify.yml)
 
-**Problem**: **ORB-PHYS-61** (`ARXC-30110`, OpenProblemBench `arXiv:2610.11118v1`) — Explicit identification of the Boutillier–de Tilière Fourier inverse Kasteleyn matrix (`arXiv:0812.3848`, Eq. 8) with the local complex-analytic inverse (`arXiv:0902.1882`, Theorem 5 / Eq. 5) for the critical Z-invariant Ising model on periodic isoradial Fisher graphs, **without** relying on decay uniqueness (Proposition 5) as the identification step.
+- **Problem**: **ORB-PHYS-61** (`ARXC-30110`, OpenProblemBench `arXiv:2610.11118v1`) — Explicit identification of the Boutillier–de Tilière Fourier inverse Kasteleyn matrix (`arXiv:0812.3848`, Eq. 8) with the local complex-analytic inverse (`arXiv:0902.1882`, Theorem 5 / Eq. 5) for the critical Z-invariant Ising model on periodic isoradial Fisher graphs, **without** relying on decay uniqueness (Proposition 5) as the identification step.
+- **Unsolved Science PR**: https://github.com/Okidoki9903/unsolved-science/pull/3424
 
 ## Contents
 
