@@ -1,0 +1,40 @@
+{
+  "title": "ORB-PHYS-61: Explicit Coefficient-Level Identification of the Local and Fourier Inverse Kasteleyn Matrices for the Critical Z-Invariant Ising Model on Periodic Isoradial Graphs (Lean 4 & Pure-Stdlib Python Verification)",
+  "description": "Direct, constructive, coefficient-level derivation identifying the Boutillier-de Tiliere Fourier double-integral inverse Kasteleyn matrix (arXiv:0812.3848, Eq. 8) with the local complex-analytic inverse (arXiv:0902.1882, Theorem 5 / Eq. 5) for the critical Z-invariant Ising model on periodic isoradial Fisher graphs, without appealing to decay uniqueness (Proposition 5) as the identification step. Mechanized in zero-import Lean v4.36.0 (KasteleynFisher.lean, 1,304 lines, 304 audited declarations over standard axioms only) and verified across 5 periodic isoradial graph families + 5 adversarial checks in pure Python stdlib (verify_all.py).",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "Kasteleyn matrix",
+    "Fisher graph",
+    "Z-invariant Ising model",
+    "isoradial graphs",
+    "Lean 4",
+    "formal verification",
+    "OpenProblemBench",
+    "ORB-PHYS-61",
+    "ARXC-30110"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/0812.3848",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0902.1882",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

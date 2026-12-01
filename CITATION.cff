@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification suite, please cite it as below."
+title: "ORB-PHYS-61: Explicit Coefficient-Level Identification of the Local and Fourier Inverse Kasteleyn Matrices for the Critical Z-Invariant Ising Model on Periodic Isoradial Graphs"
+version: 1.0.0
+date-released: 2026-12-01
+authors:
+  - alias: "sntntHb"
+repository-code: "https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher"
+license: MIT
+keywords:
+  - "Kasteleyn matrix"
+  - "Fisher graph"
+  - "Z-invariant Ising model"
+  - "isoradial graphs"
+  - "Lean 4"
+  - "formal verification"
+  - "ORB-PHYS-61"
+  - "ARXC-30110"
