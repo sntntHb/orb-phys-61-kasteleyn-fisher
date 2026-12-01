@@ -97,5 +97,5 @@ Executed on `python` (`ALL VERIFICATION SUITES PASSED (pure Python stdlib, 126.8
 
 ## 5. Publication & Cross-Links
 - **Unsolved Science PR (`ARXC-30110`)**: https://github.com/Okidoki9903/unsolved-science/pull/3424
-- **Standalone GitHub Repository**: https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher
-- **Zenodo Concept DOI / Version DOI**: *(pending Release v1.0.0 minting)*
+- **Standalone GitHub Repository**: https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher (Release `v1.0.0`: https://github.com/sntntHb/orb-phys-61-kasteleyn-fisher/releases/tag/v1.0.0)
+- **Zenodo Concept DOI / Version DOI**: Concept `10.5281/zenodo.24716688` · Version `10.5281/zenodo.24716689` (https://zenodo.org/records/24716689)
